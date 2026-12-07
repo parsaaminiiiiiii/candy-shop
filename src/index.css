@@ -188,3 +188,10 @@ input, textarea, select {
 @media (prefers-reduced-motion: reduce) {
   button, .button, .btn, a.button { transition: none; }
 }
+
+
+/* Uploaded Baby Cakery logo in the left side of the announcement bar */
+
+.announcement{position:relative}
+.bakery-logo{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 9px rgba(30,60,90,.2)}
+@media(max-width:650px){.bakery-logo{left:10px;width:30px;height:30px}}
