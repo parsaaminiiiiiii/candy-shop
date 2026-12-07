@@ -506,3 +506,9 @@ footer .brand-logo{width:100%;height:100%;object-fit:cover;border-radius:inherit
   .story p,
   .story ul { padding-inline: 4px; }
 }
+
+/* Admin API key connection form */
+.admin-key{display:flex;align-items:center;gap:10px;max-width:520px;margin:22px 0;padding:12px 14px;border:1px solid #e8d7ce;border-radius:16px;background:#fffaf6;color:#805c50}
+.admin-key input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:8px;color:#49332d}
+.admin-key button{border:0;border-radius:12px;background:#70483c;color:#fff;padding:9px 18px}
+.admin-key button:disabled{opacity:.55;cursor:not-allowed}
