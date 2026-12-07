@@ -398,3 +398,75 @@ button,input,textarea,select,option,
 .site,.site *,.admin-page,.admin-page *{
   font-family:"CandyNazanin","B Nazanin",Tahoma,sans-serif !important;
 }
+
+
+/* Mobile product heading/search area: prevent RTL text clipping */
+.section-title,
+.section-title > div{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.section-title > div{
+  direction:rtl;
+  text-align:right;
+}
+.section-title h2,
+.section-title p,
+.section-title .eyebrow{
+  display:block;
+  width:100%;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-align:right;
+  direction:rtl;
+}
+.section-title h2{
+  line-height:1.45;
+  margin:8px 0 10px;
+}
+.section-title p{
+  line-height:1.9;
+}
+.search{
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.search input{
+  min-width:0;
+  max-width:100%;
+  text-align:right;
+  direction:rtl;
+}
+@media(max-width:650px){
+  .products{
+    width:calc(100% - 28px);
+    min-width:0;
+    padding-inline:0;
+  }
+  .section-title{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+    padding-inline:12px;
+  }
+  .section-title h2{
+    font-size:clamp(29px,7vw,36px);
+    line-height:1.5;
+  }
+  .section-title p{
+    font-size:18px;
+    font-weight:400;
+  }
+  .section-title .eyebrow{
+    font-size:18px;
+  }
+  .section-title .search{
+    width:100%;
+    margin:0;
+  }
+}
