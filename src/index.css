@@ -291,3 +291,95 @@ body{
   .stats div{min-width:0}
   .hero-art{min-width:0;width:100%}
 }
+
+
+/* Baby Cakery — mobile story/about text spacing and B Nazanin font */
+@font-face{
+  font-family:"CandyNazanin";
+  src:url("/candy-shop/fonts/BNazanin.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+html,body,#root,.site{
+  font-family:"CandyNazanin","B Nazanin",Tahoma,sans-serif;
+}
+.story{
+  min-width:0;
+}
+.story > div:last-child{
+  min-width:0;
+  width:100%;
+  max-width:100%;
+  padding-inline:8px;
+  text-align:right;
+  direction:rtl;
+}
+.story h2{
+  max-width:100%;
+  font-size:clamp(30px,4vw,42px);
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.story p{
+  max-width:100%;
+  font-size:20px;
+  line-height:2.15;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.story ul{
+  width:100%;
+  max-width:100%;
+}
+@media(max-width:650px){
+  .story{
+    width:calc(100% - 28px);
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+    padding:58px 14px 54px;
+    overflow:hidden;
+  }
+  .story-image{
+    width:100%;
+    max-width:100%;
+    height:270px;
+    min-width:0;
+  }
+  .story-image img{
+    width:88%;
+    max-width:100%;
+  }
+  .story > div:last-child{
+    padding:0 5px;
+    min-width:0;
+  }
+  .story .eyebrow{
+    display:block;
+    margin-bottom:8px;
+    font-size:19px;
+  }
+  .story h2{
+    font-size:clamp(29px,7.2vw,36px);
+    line-height:1.5;
+    margin:8px 0 14px;
+  }
+  .story p{
+    font-size:19px;
+    line-height:2.15;
+    margin:0;
+    text-align:justify;
+    text-align-last:right;
+  }
+  .story ul{
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+    margin-top:18px;
+  }
+  .story li{
+    min-width:0;
+    font-size:19px;
+    line-height:1.8;
+  }
+}
