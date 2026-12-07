@@ -13,7 +13,7 @@ function Pic({src,alt,...props}){const[bad,setBad]=useState(false);return bad?<d
 function Store(){
 const[products,setProducts]=useState(seed),[category,setCategory]=useState("همه"),[query,setQuery]=useState(""),[weights,setWeights]=useState({}),[cart,setCart]=useState([]),[likes,setLikes]=useState([]),[drawer,setDrawer]=useState(false),[checkout,setCheckout]=useState(false),[mobile,setMobile]=useState(false),[toast,setToast]=useState(""),[busy,setBusy]=useState(false),[success,setSuccess]=useState(null);
 const[form,setForm]=useState({customerName:"",customerPhone:"",customerAddress:"",deliveryDate:"",deliveryTime:"",orderNote:""});
-useEffect(()=>{fetch(API+"/products").then(r=>r.json()).then(d=>{if(d.products?.length)setProducts(d.products)}).catch(()=>{});},[]);
+useEffect(()=>{fetch(API+"/products").then(r=>r.json()).then(d=>{if(d.products?.length)setProducts(d.products.map((p,i)=>{const fallback=seed.find(x=>x._id===p._id||x.name===p.name)||seed[i%seed.length];return {...fallback,...p,image:p.image||fallback.image};}))}).catch(()=>{});},[]);
 const shown=useMemo(()=>products.filter(p=>(category==="همه"||p.category===category)&&(`${p.name} ${p.description}`.includes(query))),[products,category,query]);
 const count=cart.reduce((s,x)=>s+x.quantity,0),total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
 const option=p=>p.weights?.find(w=>w.label===(weights[p._id]||p.weights?.[0]?.label))||p.weights?.[0];
