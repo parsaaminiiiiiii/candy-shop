@@ -488,3 +488,21 @@ button,input,textarea,select,option,
 .custom .light-btn{background:#fff;color:#365f86;border:1px solid rgba(120,159,197,.28);box-shadow:0 8px 20px rgba(67,111,153,.12)}
 footer .brand-logo-wrap{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
 footer .brand-logo{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+
+/* Desktop Persian text breathing room — keep mobile layout unchanged */
+@media (min-width: 651px) {
+  .hero { padding-inline: 30px; }
+  .hero-copy { padding-inline: 12px; min-width: 0; }
+  .section-title { padding-inline: 24px; gap: 28px; min-width: 0; }
+  .section-title > div { min-width: 0; padding-inline: 8px; }
+  .section-title h2,
+  .section-title p,
+  .section-title .eyebrow { padding-inline: 4px; }
+  .section-title .search { flex: 0 0 250px; margin-inline: 8px; }
+  .story { padding-inline: 28px; }
+  .story > div:last-child { padding-inline: 20px; }
+  .story h2,
+  .story p,
+  .story ul { padding-inline: 4px; }
+}
