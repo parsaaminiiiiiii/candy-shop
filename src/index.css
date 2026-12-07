@@ -383,3 +383,18 @@ html,body,#root,.site{
     line-height:1.8;
   }
 }
+
+
+/* Global B Nazanin typography across the entire Baby Cakery website */
+@font-face{
+  font-family:"CandyNazanin";
+  src:url("/candy-shop/fonts/BNazanin.ttf") format("truetype");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+html,body,#root,#root *,
+button,input,textarea,select,option,
+.site,.site *,.admin-page,.admin-page *{
+  font-family:"CandyNazanin","B Nazanin",Tahoma,sans-serif !important;
+}
