@@ -9,7 +9,13 @@ const seed=[
 {_id:"macaron",name:"ماکارون فرانسوی",category:"شیرینی",description:"پوسته ظریف و مغز لطیف؛ انتخابی رنگارنگ برای پذیرایی.",badge:"تازه",rating:4.7,image:"https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",weights:[{label:"۲۵۰ گرم",price:260000},{label:"۵۰۰ گرم",price:480000},{label:"۱ کیلو",price:890000}]},
 {_id:"cupcake",name:"کاپ‌کیک وانیلی",category:"کاپ‌کیک",description:"کاپ‌کیک تازه با کرم وانیلی و تزئین دست‌ساز.",badge:"جدید",rating:4.8,image:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=1000&q=85",weights:[{label:"۶ عدد",price:220000},{label:"۱۲ عدد",price:390000},{label:"۲۴ عدد",price:720000}]},
 {_id:"cookie",name:"کوکی شکلاتی",category:"شیرینی",description:"کوکی تازه با تکه‌های شکلات تلخ و لبه‌های ترد.",badge:"محبوب",rating:4.9,image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1000&q=85",weights:[{label:"۲۵۰ گرم",price:160000},{label:"۵۰۰ گرم",price:290000},{label:"۱ کیلو",price:540000}]}];
-function Pic({src,alt,...props}){const[bad,setBad]=useState(false);return bad?<div className={"fallback "+(props.className||"")}><CakeSlice size={36}/> Baby Cakery</div>:<img {...props} src={src} alt={alt} loading="lazy" onError={()=>setBad(true)}/>;}
+function Pic({src,alt,...props}){
+const fallback=seed.find(p=>p.name===alt)?.image||(alt==="کیک شکلاتی"?seed[0].image:alt==="شیرینی تازه"?seed[3].image:"");
+const[imageSrc,setImageSrc]=useState(src||fallback),[bad,setBad]=useState(false);
+useEffect(()=>{setImageSrc(src||fallback);setBad(false);},[src,fallback]);
+function handleError(){if(fallback&&imageSrc!==fallback){setImageSrc(fallback);return;}setBad(true);}
+return bad?<div className={"fallback "+(props.className||"")}><CakeSlice size={36}/> Baby Cakery</div>:<img {...props} src={imageSrc} alt={alt} loading="lazy" decoding="async" onError={handleError}/>;
+}
 function Store(){
 const[products,setProducts]=useState(seed),[category,setCategory]=useState("همه"),[query,setQuery]=useState(""),[weights,setWeights]=useState({}),[cart,setCart]=useState([]),[likes,setLikes]=useState([]),[drawer,setDrawer]=useState(false),[checkout,setCheckout]=useState(false),[mobile,setMobile]=useState(false),[toast,setToast]=useState(""),[busy,setBusy]=useState(false),[success,setSuccess]=useState(null);
 const[form,setForm]=useState({customerName:"",customerPhone:"",customerAddress:"",deliveryDate:"",deliveryTime:"",orderNote:""});
