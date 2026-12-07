@@ -112,3 +112,75 @@ button:focus-visible,a:focus-visible{outline:2px solid #789fc5;outline-offset:3p
 @media(max-width:650px){
   .nav{background:#fff;border:1px solid #eaf3fc}
 }
+
+/* Candy Shop — glassmorphism layer */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-bg-strong: rgba(255, 255, 255, 0.76);
+  --glass-border: rgba(120, 159, 197, 0.28);
+  --glass-shadow: 0 12px 36px rgba(67, 111, 153, 0.12);
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(199, 221, 242, 0.58), transparent 32%),
+    radial-gradient(circle at 88% 24%, rgba(220, 237, 250, 0.72), transparent 30%),
+    linear-gradient(135deg, #f8fbff 0%, #edf5fc 48%, #ffffff 100%);
+  background-attachment: fixed;
+}
+
+.header, header, .product, .custom, .story, .quote,
+.drawer, .modal, .admin-header, .admin-content,
+.admin-stats, .order, .admin-product, .tabs,
+.hero, .products, footer {
+  border-color: var(--glass-border);
+}
+
+.header, header, .product, .custom, .story, .quote,
+.drawer, .modal, .admin-header, .admin-content,
+.admin-stats, .order, .admin-product, .tabs,
+.hero, .products, footer {
+  box-shadow: var(--glass-shadow);
+}
+
+.header, header, .product, .custom, .story, .quote,
+.drawer, .modal, .admin-header, .admin-content,
+.admin-stats, .order, .admin-product, .tabs {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid var(--glass-border);
+}
+
+.product, .order, .admin-product, .custom, .story {
+  border-radius: 20px;
+}
+
+button, .button, .btn, a.button {
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+
+button:hover, .button:hover, .btn:hover, a.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(76, 125, 170, 0.22);
+}
+
+input, textarea, select {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(120, 159, 197, 0.34);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .header, header, .product, .custom, .story, .quote,
+  .drawer, .modal, .admin-header, .admin-content,
+  .admin-stats, .order, .admin-product, .tabs {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, .button, .btn, a.button { transition: none; }
+}
