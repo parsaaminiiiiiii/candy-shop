@@ -470,3 +470,21 @@ button,input,textarea,select,option,
     margin:0;
   }
 }
+
+
+/* Brighter custom cake order callout + Baby Cakery logo in footer */
+.custom{
+  background:linear-gradient(115deg,rgba(226,241,255,.98) 0%,rgba(198,222,246,.98) 52%,rgba(237,246,255,.98) 100%);
+  border:1px solid rgba(120,159,197,.42);
+  color:#294866;
+  box-shadow:0 18px 48px rgba(67,111,153,.16),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.custom .eyebrow{color:#456f98}
+.custom h2{color:#294866}
+.custom h2 em{color:#477eaf}
+.custom p{color:#45627e}
+.custom:before{background:rgba(255,255,255,.42)}
+.custom .cake-emoji{filter:drop-shadow(0 12px 18px rgba(67,111,153,.18))}
+.custom .light-btn{background:#fff;color:#365f86;border:1px solid rgba(120,159,197,.28);box-shadow:0 8px 20px rgba(67,111,153,.12)}
+footer .brand-logo-wrap{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;overflow:hidden;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+footer .brand-logo{width:100%;height:100%;object-fit:cover;border-radius:inherit}
