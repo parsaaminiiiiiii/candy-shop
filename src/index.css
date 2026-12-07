@@ -199,3 +199,79 @@ input, textarea, select {
 /* Baby Cakery mark in the header brand icon area */
 .header .brand-logo-wrap{overflow:hidden;padding:0;background:transparent}
 .header .brand-logo{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+
+/* Baby Cakery — refreshed full-page background (existing pastel-blue palette preserved) */
+html{background:#fff}
+body{
+  background-color:#f8fbff;
+  background-image:
+    radial-gradient(ellipse 42rem 30rem at 5% 4%,rgba(199,221,242,.62),transparent 72%),
+    radial-gradient(ellipse 38rem 30rem at 96% 17%,rgba(220,237,250,.78),transparent 72%),
+    radial-gradient(ellipse 42rem 34rem at 8% 52%,rgba(234,243,252,.92),transparent 72%),
+    radial-gradient(ellipse 40rem 34rem at 92% 78%,rgba(199,221,242,.42),transparent 72%),
+    linear-gradient(145deg,#f8fbff 0%,#fff 46%,#f1f7fd 100%);
+  background-attachment:fixed;
+}
+.site{
+  position:relative;
+  isolation:isolate;
+  background:transparent;
+}
+.hero{
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(120,159,197,.16);
+  border-radius:34px;
+  background:linear-gradient(125deg,rgba(255,255,255,.66),rgba(234,243,252,.52));
+  box-shadow:0 22px 65px rgba(67,111,153,.08),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:50%;
+  filter:blur(2px);
+}
+.hero:before{
+  width:390px;height:390px;right:-145px;top:-190px;
+  background:radial-gradient(circle,rgba(199,221,242,.62),rgba(199,221,242,0) 70%);
+}
+.hero:after{
+  width:340px;height:340px;left:-125px;bottom:-205px;
+  background:radial-gradient(circle,rgba(220,237,250,.8),rgba(220,237,250,0) 70%);
+}
+.trust{
+  background:linear-gradient(115deg,rgba(255,255,255,.78),rgba(234,243,252,.66));
+  border:1px solid rgba(120,159,197,.2);
+  backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 16px 42px rgba(67,111,153,.08),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.products{
+  position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(234,243,252,.26));
+  border-radius:38px;
+}
+.product{
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(248,251,255,.82));
+  border:1px solid rgba(120,159,197,.2);
+  box-shadow:0 16px 42px rgba(67,111,153,.09),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.quote{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(199,221,242,.72),transparent 65%),
+    linear-gradient(135deg,rgba(234,243,252,.92),rgba(248,251,255,.94));
+  border-top:1px solid rgba(120,159,197,.16);
+  border-bottom:1px solid rgba(120,159,197,.16);
+}
+.story{
+  background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(234,243,252,.22));
+  border-radius:34px;
+}
+@media(max-width:650px){
+  .hero{border-radius:24px}
+  .products{border-radius:24px}
+  .story{border-radius:24px}
+  body{background-attachment:scroll}
+}
