@@ -12,8 +12,9 @@ const seed=[
 {_id:"cookie",name:"کوکی شکلاتی",category:"شیرینی",description:"کوکی تازه با تکه‌های شکلات تلخ و لبه‌های ترد.",badge:"محبوب",rating:4.9,image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1000&q=85",weights:[{label:"۲۵۰ گرم",price:160000},{label:"۵۰۰ گرم",price:290000},{label:"۱ کیلو",price:540000}]}];
 function Pic({src,alt,...props}){
 const fallback=seed.find(p=>p.name===alt)?.image||(alt==="کیک شکلاتی"?seed[0].image:alt==="شیرینی تازه"?seed[3].image:"");
-const[imageSrc,setImageSrc]=useState(src||fallback),[bad,setBad]=useState(false);
-useEffect(()=>{setImageSrc(src||fallback);setBad(false);},[src,fallback]);
+const compatibleImage=url=>typeof url==="string"?url.replace(/auto=format/g,"fm=jpg"):url;
+const[imageSrc,setImageSrc]=useState(compatibleImage(src||fallback)),[bad,setBad]=useState(false);
+useEffect(()=>{setImageSrc(compatibleImage(src||fallback));setBad(false);},[src,fallback]);
 function handleError(){if(fallback&&imageSrc!==fallback){setImageSrc(fallback);return;}setBad(true);}
 return bad?<div className={"fallback "+(props.className||"")}><CakeSlice size={36}/> Baby Cakery</div>:<img {...props} src={imageSrc} alt={alt} loading="lazy" decoding="async" onError={handleError}/>;
 }
