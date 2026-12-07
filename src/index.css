@@ -122,8 +122,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #789fc5;outline-offset:3p
 }
 
 body {
-  /* Clean, even background: no decorative streaks or radial patches */
-  background: linear-gradient(180deg, #f8fbff 0%, #f3f8fd 100%);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(199, 221, 242, 0.58), transparent 32%),
+    radial-gradient(circle at 88% 24%, rgba(220, 237, 250, 0.72), transparent 30%),
+    linear-gradient(135deg, #f8fbff 0%, #edf5fc 48%, #ffffff 100%);
   background-attachment: fixed;
 }
 
