@@ -10,10 +10,7 @@ const allowedOrigins=(process.env.CORS_ORIGINS||"http://localhost:5173,http://12
 app.use(cors({origin:(origin,cb)=>!origin||allowedOrigins.includes(origin)?cb(null,true):cb(new Error("Origin is not allowed by CORS"))}));
 app.use(express.json({limit:"1mb"}));
 
-const pool=mysql.createPool(process.env.DATABASE_URL?{
-  uri:process.env.DATABASE_URL, waitForConnections:true, connectionLimit:10,
-  ssl:process.env.MYSQL_SSL==="true"?{rejectUnauthorized:true}:undefined
-}:{
+const pool=mysql.createPool(process.env.DATABASE_URL?process.env.DATABASE_URL:{
   host:process.env.MYSQL_HOST||"127.0.0.1",port:Number(process.env.MYSQL_PORT||3306),
   user:process.env.MYSQL_USER||"root",password:process.env.MYSQL_PASSWORD||"",
   database:process.env.MYSQL_DATABASE||"candy_shop",waitForConnections:true,
