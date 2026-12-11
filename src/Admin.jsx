@@ -12,7 +12,7 @@ export default function Admin(){
  async function load(){
   if(!API){setError("آدرس بک‌اند آنلاین تنظیم نشده است. مقدار VITE_API_URL را در تنظیمات GitHub قرار بده.");setConnected(false);return}
   setError("");setBusy(true);
-  try{const[a,b]=await Promise.all([fetch(API+"/orders",{headers:headers()}),fetch(API+"/products")]);if(a.status===401||a.status===503)throw Error("کلید مدیریت اشتباه است یا روی سرور تنظیم نشده.");if(!a.ok||!b.ok)throw Error("ارتباط با سرور برقرار نشد.");const x=await a.json(),y=await b.json();setOrders(x.orders||[]);setProducts(y.products||[]);setConnected(true);sessionStorage.setItem("babyCakeryAdminKey",key)}
+  try{const[a,b]=await Promise.all([fetch(API+"/orders",{headers:headers()}),fetch(API+"/products?all=1",{headers:headers()})]);if(a.status===401||a.status===503)throw Error("کلید مدیریت اشتباه است یا روی سرور تنظیم نشده.");if(!a.ok||!b.ok)throw Error("ارتباط با سرور برقرار نشد.");const x=await a.json(),y=await b.json();setOrders(x.orders||[]);setProducts(y.products||[]);setConnected(true);sessionStorage.setItem("babyCakeryAdminKey",key)}
   catch(e){setConnected(false);setError(e.message||"اتصال به بک‌اند برقرار نیست.")}finally{setBusy(false)}
  }
  useEffect(()=>{if(key)load()},[]);
