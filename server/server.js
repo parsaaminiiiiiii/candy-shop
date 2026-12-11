@@ -84,7 +84,7 @@ app.post("/api/orders",async(req,res)=>{
   await conn.query("INSERT INTO customers(name,phone,address,last_order_at) VALUES(?,?,?,NOW()) ON DUPLICATE KEY UPDATE name=VALUES(name),address=VALUES(address),last_order_at=NOW()",
    [String(b.customerName).trim(),phone,String(b.customerAddress).trim()]);
   await conn.commit();
-  res.status(201).json({success:true,message:"سفارش ثبت شد",order:{id:result.insertId,orderNumber,total,items,status:"pending"}});
+  res.status(201).json({success:true,message:"سفارش ثبت شد",order:{id:result.insertId,orderNumber,total,items,status:"pending",customerName:String(b.customerName).trim(),customerPhone:phone,customerAddress:String(b.customerAddress).trim()}});
  }catch(e){await conn.rollback();res.status(400).json({success:false,message:e.message||"ذخیره سفارش ناموفق بود."})}finally{conn.release()}
 });
 app.get("/api/orders",requireAdmin,async(req,res)=>{try{const [rows]=await pool.query("SELECT * FROM orders ORDER BY created_at DESC");res.json({success:true,orders:rows.map(x=>({...x,items:typeof x.items==="string"?JSON.parse(x.items):x.items}))})}catch(e){res.status(500).json({success:false,message:"دریافت سفارش‌ها ناموفق بود"})}});
