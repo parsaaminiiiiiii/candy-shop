@@ -1,0 +1,9 @@
+name = "candy-shop-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-11"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "candy-shop-db"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+migrations_dir = "migrations"
